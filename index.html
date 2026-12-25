@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Boa Noite &amp; Feliz Natal</title>
+  <style>
+    :root {
+      --bg-dark: #091318;
+      --bg-mid: #10242c;
+      --gold: #f5cf76;
+      --gold-soft: #ffe8ad;
+      --crimson: #b82936;
+      --pine: #194d3b;
+      --paper: #fbf5e8;
+      --ink: #1e2a2c;
+      --muted: #556668;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #17343f 0%, var(--bg-dark) 72%);
+      color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift, 24px), 108vh, 0);
+      }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 20px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Capa fechada */
+    .cover-card {
+      width: 100%;
+      border: 1px solid rgba(245, 207, 118, 0.45);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      background: linear-gradient(165deg, rgba(25, 77, 59, 0.92), rgba(13, 28, 34, 0.96));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cover-card:active {
+      transform: scale(0.98);
+    }
+
+    .tree-icon {
+      font-size: 74px;
+      line-height: 1;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 0 18px rgba(245, 207, 118, 0.45));
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(245, 207, 118, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(245, 207, 118, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .cover-card h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 7vw, 38px);
+      color: var(--gold-soft);
+      font-weight: 800;
+    }
+
+    .cover-card p {
+      margin: 0 auto 22px;
+      max-width: 34ch;
+      color: rgba(251, 245, 232, 0.88);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #16211d;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      box-shadow: 0 10px 26px rgba(245, 207, 118, 0.32);
+      cursor: pointer;
+    }
+
+    /* Carta aberta */
+    .letter-view {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 18px;
+      animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-view.active {
+      display: flex;
+    }
+
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(245, 207, 118, 0.45);
+      background: rgba(245, 207, 118, 0.14);
+      color: var(--gold-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drag-hint {
+      font-size: 12px;
+      color: var(--gold-soft);
+      opacity: 0.92;
+      text-align: right;
+    }
+
+    .paper-letter {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      border-top: 8px solid var(--crimson);
+      position: relative;
+    }
+
+    .paper-letter .greeting {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .paper-letter h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--pine);
+    }
+
+    .paper-letter p {
+      margin: 0 0 14px;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .toast-quote {
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--gold);
+      background: #f4ebd6;
+      border-radius: 0 14px 14px 0;
+      font-style: italic;
+      color: #2f3b38;
+      font-size: 15px;
+    }
+
+    /* Painel revelado ao arrastar para baixo */
+    .pull-zone {
+      width: 100%;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .pull-handle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 0 14px;
+      color: var(--gold-soft);
+      font-size: 13px;
+      cursor: grab;
+    }
+
+    .pull-bar {
+      width: 54px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(245, 207, 118, 0.55);
+    }
+
+    .festive-banner {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-14px);
+      transition: max-height 0.65s ease, opacity 0.5s ease, transform 0.65s ease;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #8e1b26, #c63643 55%, #1d5b46);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .festive-banner.unlocked {
+      max-height: 360px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .festive-inner {
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .festive-title {
+      margin: 0;
+      font-size: clamp(34px, 10vw, 54px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+      text-shadow: 0 0 22px rgba(255, 232, 173, 0.7), 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .festive-sub {
+      margin: 10px 0 0;
+      font-size: 15px;
+      color: var(--paper);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--whatsapp);
+      color: #092214;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(37, 211, 102, 0.28);
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: var(--paper);
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="cover-card" id="coverCard" role="button" tabindex="0" aria-label="Abrir carta de Boa noite e Feliz Natal">
+      <div class="tree-icon">🎄</div>
+      <div class="pill">Toque para abrir</div>
+      <h1>Boa Noite &amp; Feliz Natal</h1>
+      <p>Uma cartinha especial com música natalina. Toque para abrir e depois arraste para baixo.</p>
+      <button class="open-btn" type="button" id="openBtn">✨ Abrir carta com som</button>
+    </section>
+
+    <section class="letter-view" id="letterView" aria-live="polite">
+      <div class="topbar">
+        <button class="music-btn" type="button" id="musicBtn">🎵 Pausar instrumental</button>
+        <div class="drag-hint" id="dragStatus">↓ Arraste para baixo</div>
+      </div>
+
+      <article class="paper-letter">
+        <div class="greeting">Boa noite, família e amigos!</div>
+        <h2>Que a luz do Natal encha a nossa mesa</h2>
+        <p>
+          Passando nesta noite para desejar um Natal de paz, saúde, abraços sinceros e muita alegria para todo mundo.
+        </p>
+        <p>
+          Que cada lembrança boa deste ano vire combustível para recomeços ainda mais fortes no próximo ciclo.
+        </p>
+        <div class="toast-quote">
+          “Confraternizar é lembrar que, mesmo na correria da vida, estar junto faz tudo valer a pena.”
+        </div>
+      </article>
+
+      <div class="pull-zone" id="pullZone">
+        <div class="pull-handle" id="pullHandle">
+          <div class="pull-bar"></div>
+          <span id="pullLabel">Arraste para baixo para revelar</span>
+        </div>
+
+        <div class="festive-banner" id="festiveBanner">
+          <div class="festive-inner">
+            <h2 class="festive-title">FELIZ NATAL</h2>
+            <p class="festive-sub">✨ Boas festas, muita união e um brinde a todos nós! 🥂</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="wa-btn" id="waShareLink" href="#" target="_blank" rel="noopener noreferrer">
+          💬 Compartilhar no WhatsApp
+        </a>
+        <button class="reset-btn" type="button" id="resetBtn">Fechar e ver a capa novamente</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Neve suave
+    const snowLayer = document.getElementById("snowLayer");
+    for (let i = 0; i < 36; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      const size = 3 + Math.random() * 5;
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.opacity = `${0.35 + Math.random() * 0.6}`;
+      flake.style.setProperty("--drift", `${(Math.random() - 0.5) * 90}px`);
+      flake.style.animationDuration = `${7 + Math.random() * 9}s`;
+      flake.style.animationDelay = `-${Math.random() * 10}s`;
+      snowLayer.appendChild(flake);
+    }
+
+    // Instrumental "We Wish You a Merry Christmas" via Web Audio API
+    const melody = [
+      [392.00, 0.45], [523.25, 0.45], [523.25, 0.22], [587.33, 0.22], [523.25, 0.22], [493.88, 0.22],
+      [440.00, 0.45], [440.00, 0.45], [440.00, 0.45],
+      [587.33, 0.45], [587.33, 0.22], [659.25, 0.22], [587.33, 0.22], [523.25, 0.22],
+      [493.88, 0.45], [392.00, 0.45], [392.00, 0.45],
+      [659.25, 0.45], [659.25, 0.22], [698.46, 0.22], [659.25, 0.22], [587.33, 0.22],
+      [523.25, 0.45], [440.00, 0.45], [392.00, 0.22], [392.00, 0.22],
+      [440.00, 0.45], [587.33, 0.45], [493.88, 0.45], [523.25, 0.95]
+    ];
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let noteTimer = null;
+    let noteIndex = 0;
+
+    function playNote(freq, duration) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.96);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function scheduleLoop() {
+      if (!isPlaying) return;
+      const [freq, dur] = melody[noteIndex % melody.length];
+      playNote(freq, dur);
+      noteIndex++;
+      noteTimer = setTimeout(scheduleLoop, dur * 1000);
+    }
+
+    async function startMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      if (isPlaying) return;
+      isPlaying = true;
+      document.getElementById("musicBtn").textContent = "🎵 Pausar instrumental";
+      scheduleLoop();
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearTimeout(noteTimer);
+      document.getElementById("musicBtn").textContent = "🔇 Tocar instrumental";
+    }
+
+    // Abrir e fechar carta
+    const coverCard = document.getElementById("coverCard");
+    const letterView = document.getElementById("letterView");
+    const openBtn = document.getElementById("openBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function openLetter() {
+      coverCard.style.display = "none";
+      letterView.classList.add("active");
+      startMusic();
+    }
+
+    coverCard.addEventListener("click", openLetter);
+    openBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openLetter();
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      stopMusic();
+      letterView.classList.remove("active");
+      coverCard.style.display = "block";
+      festiveBanner.classList.remove("unlocked");
+      pullLabel.textContent = "Arraste para baixo para revelar";
+    });
+
+    // Arrastar para baixo -> revelar FELIZ NATAL
+    const pullZone = document.getElementById("pullZone");
+    const pullHandle = document.getElementById("pullHandle");
+    const festiveBanner = document.getElementById("festiveBanner");
+    const pullLabel = document.getElementById("pullLabel");
+    let startY = null;
+
+    function unlockBanner() {
+      festiveBanner.classList.add("unlocked");
+      pullLabel.textContent = "✨ FELIZ NATAL revelado!";
+      document.getElementById("dragStatus").textContent = "🎄 Pronto!";
+    }
+
+    pullZone.addEventListener("pointerdown", (e) => {
+      startY = e.clientY;
+    });
+
+    pullZone.addEventListener("pointermove", (e) => {
+      if (startY === null) return;
+      const deltaY = e.clientY - startY;
+      if (deltaY > 36) {
+        unlockBanner();
+        startY = null;
+      }
+    });
+
+    pullZone.addEventListener("pointerup", () => {
+      startY = null;
+    });
+
+    // Também revela ao clicar na alça ou ao rolar até o fim no celular
+    pullHandle.addEventListener("click", unlockBanner);
+    window.addEventListener("scroll", () => {
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 24) {
+        unlockBanner();
+      }
+    }, { passive: true });
+
+    // Link do WhatsApp
+    const waShareLink = document.getElementById("waShareLink");
+    function updateShareLink() {
+      const url = window.location.href;
+      const msg = `Boa noite e Feliz Natal! 🎄✨ Abra a cartinha e arraste para baixo: ${url}`;
+      waShareLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+    updateShareLink();
+  </script>
+</body>
+</html>
